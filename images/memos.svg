@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+<path fill="#103b65" d="M0 0H600V320H0Z"/>
+<defs><pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle r="1.6" cx="3" cy="3" fill="#5181a0"/></pattern></defs>
+<rect width="600" height="320" fill="url(#dots)"/>
+<g transform="rotate(-11 300 160)">
+<rect x="119" y="50" width="296" height="188" rx="18" fill="#509dd0"/>
+<path d="M119 84H415V120H119Z" fill="#082a52"/>
+<rect x="148" y="144" width="49" height="35" rx="6" fill="#ffd397"/>
+<path stroke="#d3efff" stroke-width="8" stroke-dasharray="36 12" d="M148 208h215"/>
+</g>
+<g transform="rotate(10 360 160)">
+<path fill="#fff8e8" d="M279 36H453V287l-14.5 -10 -14.5 10l-14.5 -10 -14.5 10l-14.5 -10 -14.5 10l-14.5 -10 -14.5 10l-14.5 -10 -14.5 10l-14.5 -10 -14.5 10Z"/>
+<path stroke="#234565" stroke-width="9" d="M304 70h85M380 247h49"/>
+<path stroke="#78a2b8" stroke-width="7" d="M304 103h60M400 103h29"/>
+<path stroke="#78a2b8" stroke-width="7" d="M304 126h45M400 126h29"/>
+<path stroke="#d87940" stroke-width="7" d="M304 149h70M400 149h29"/>
+<path stroke="#78a2b8" stroke-width="7" d="M304 172h52M400 172h29"/>
+<path stroke="#78a2b8" stroke-width="7" d="M304 195h61M400 195h29"/>
+<path stroke="#234565" stroke-dasharray="6 5" d="M304 222h125"/>
+</g>
+</svg>

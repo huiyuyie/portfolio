@@ -1,28 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects</title>
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Huiyu Yie</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="projects.js"></script>
 </head>
 <body>
-    <h1 class="projects-title">Projects</h1>
-
-    <div class="chart-container">
-        <svg id="projects-pie-plot" viewBox="-50 -50 100 100"></svg>
-        <ul class="legend"></ul> 
-    </div>
-
-    <input
-        class="searchBar"
-        type="search"
-        aria-label="Search projects"
-        placeholder="🔍 Search projects…"
-    />
-
-    <div class="projects"></div> 
-    <script type="module" src="../global.js"></script>
-    <script type="module" src="projects.js"></script>
+<main>
+  <h1>Projects</h1>
+  <div class="tools">
+    <input type="search" aria-label="Search projects" placeholder="Search projects or methods">
+    <select id="year" aria-label="Filter by year"><option value="">All years</option></select>
+    <output></output>
+  </div>
+  <div class="projects"></div>
+</main>
 </body>
 </html>

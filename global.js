@@ -1,159 +1,65 @@
-// Step 1
-console.log('IT’S ALIVE!');
-
-function $$(selector, context = document) {
-  return Array.from(context.querySelectorAll(selector));
+const root = new URL('./', import.meta.url);
+const nav = document.createElement('nav');
+nav.innerHTML = '<a class="brand" href="'+root+'">HY</a>';
+for (const [path, name] of [['','Home'],['projects/','Projects'],['resume/','Résumé'],['contact/','Contact']]) {
+  const link = document.createElement('a');
+  link.href = new URL(path, root);
+  link.textContent = name;
+  if (location.pathname.replace(/index\.html$/, '') === link.pathname) link.setAttribute('aria-current','page');
+  nav.append(link);
 }
-
-// Step 2.1
-// const navLinks = $$("nav a");
-
-// Step 2.2
-// let currentLink = navLinks.find(
-//     (a) => a.host === location.host && a.pathname === location.pathname
-// );
-
-// Step 2.3
-// currentLink?.classList.add('current');
-
-
-// Step 3.1
-const BASE_PATH = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-  ? "/"
-  : "/portfolio/";
-
-let pages = [
-  { url: '', title: 'Home' },
-  { url: 'projects/', title: 'Projects' },
-  { url: 'contact/', title: 'Contact' },
-  { url: 'https://github.com/huiyuyie', title: 'Profile' },
-  { url: 'resume/', title: 'Resume' },
-  { url: 'meta/', title: 'Meta' }
-];
-
-let nav = document.createElement('nav');
 document.body.prepend(nav);
+document.body.insertAdjacentHTML('beforeend', `<footer>
+  <a href="mailto:huiyuyie@gmail.com">huiyuyie@gmail.com</a>
+  <a href="https://github.com/huiyuyie">GitHub ↗</a>
+  <a href="${root}meta/">Site stats</a>
+  <select aria-label="Theme"><option value="light dark">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</footer>`);
+const theme = document.querySelector('footer select');
+try { theme.value = localStorage.colorScheme || 'light dark'; } catch {}
+document.documentElement.style.colorScheme = theme.value;
+theme.onchange = () => {
+  document.documentElement.style.colorScheme = theme.value;
+  try { localStorage.colorScheme = theme.value; } catch {}
+};
 
-for (let p of pages) {
-  let url = p.url;
-  let title = p.title;
-
-  url = !url.startsWith('http') ? BASE_PATH + url : url;
-
-  // nav.insertAdjacentHTML('beforeend', `<a href="${url}">${title}</a>`);
-
-  // Step 3.2
-  let a = document.createElement('a');
-  a.href = url;
-  a.textContent = title;
-
-  if (a.host === location.host && a.pathname === location.pathname) {
-    a.classList.add('current');
-  }
-
-  if (a.host !== location.host) {
-    a.target = "_blank";
-  }
-
-  nav.append(a);
-}
-
-// Step 4.2
-document.body.insertAdjacentHTML(
-  'afterbegin',
-  `
-	<label class="color-scheme">
-		Theme:
-		<select>
-      <option value="light dark">Automatic</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-		</select>
-	</label>`,
-);
-
-
-// Step 4.4
-let select = document.querySelector('.color-scheme select');
-
-select.addEventListener('input', function (event) {
-  document.documentElement.style.setProperty('color-scheme', event.target.value);
-
-  // Step 4.5
-  localStorage.colorScheme = event.target.value;
-});
-
-if ('colorScheme' in localStorage) {
-  let saved = localStorage.colorScheme;
-
-  document.documentElement.style.setProperty('color-scheme', saved);
-
-  select.value = saved;
-}
-
-
-// Step 5
-let form = document.querySelector('form');
-
-form?.addEventListener('submit', function (event) {
+const form = document.querySelector('form');
+if (form) form.onsubmit = event => {
   event.preventDefault();
+  location.href = form.action + '?subject=' + encodeURIComponent(form.subject.value) + '&body=' + encodeURIComponent(form.body.value);
+};
 
-  let data = new FormData(form);
-  let url = form.action + '?';
-
-  for (let [name, value] of data) {
-    url += `${name}=${encodeURIComponent(value)}&`;
-  }
-  location.href = url;
-});
-
-
-
-// Lab04
-
-
-// Step 1.2
-export async function fetchJSON(url) {
+export async function showProjects(limit) {
+  const grid = document.querySelector('.projects');
+  const search = document.querySelector('[type=search]');
+  const year = document.querySelector('#year');
+  let projects;
   try {
-    const response = await fetch(url);
-    console.log(response);
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch projects: ${response.statusText}`);
+    projects = await (await fetch(new URL('lib/projects.json', root))).json();
+  } catch {
+    grid.innerHTML = '<a href="https://github.com/huiyuyie">Browse projects on GitHub ↗</a>';
+    return;
+  }
+  if (year) {
+    for (const y of new Set(projects.map(p => p.year))) year.add(new Option(y,y));
+    search.oninput = year.onchange = render;
+  }
+  function render() {
+    const query = search?.value.trim().toLowerCase() || '';
+    const matches = projects.filter(p => (!year?.value || p.year === Number(year.value)) &&
+      [p.title,p.description,p.category,p.detail,p.year].join(' ').toLowerCase().includes(query));
+    grid.replaceChildren();
+    if (year) document.querySelector('output').textContent = matches.length + ' of ' + projects.length;
+    if (!matches.length) grid.textContent = 'No matches. Try another year or search term.';
+    for (const p of matches.slice(0,limit)) {
+      const item = document.createElement('article');
+      item.innerHTML = `<img loading="lazy" src="${root}images/${p.image}" alt="">
+        <div class="tag">${p.category} · ${p.year}</div>
+        <h3>${p.title}</h3><p>${p.description}</p>`;
+      if (p.url) item.insertAdjacentHTML('beforeend', `<a href="${p.url}">${p.url.startsWith('https://github.com/') ? 'View code' : 'Explore visualization'} ↗</a>`);
+      if (p.detail) item.insertAdjacentHTML('beforeend', `<details><summary>Project notes</summary><p>${p.detail}</p></details>`);
+      grid.append(item);
     }
-
-    const data = await response.json();
-    return data;
-
-  } catch (error) {
-    console.error('Error fetching or parsing JSON data:', error);
   }
-}
-
-// Step 1.4
-export function renderProjects(projects, containerElement, headingLevel = 'h2') {
-
-  containerElement.innerHTML = '';
-
-  for (let project of projects) {
-
-    const article = document.createElement('article');
-
-    article.innerHTML = `
-      <${headingLevel}>${project.title}</${headingLevel}>
-      <img src="${project.image}" alt="${project.title}">
-      <div>
-        <p>${project.description}</p>
-        <p class="project-year">c. ${project.year}</p>
-        ${project.url ? `<a href="${project.url}" target="_blank">View project</a>` : ''}
-      </div>
-    `;
-
-    containerElement.appendChild(article);
-  }
-}
-
-// Step 3.2
-export async function fetchGitHubData(username) {
-  return fetchJSON(`https://api.github.com/users/${username}`);
+  render();
 }

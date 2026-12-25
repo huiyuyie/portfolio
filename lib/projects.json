@@ -1,75 +1,95 @@
-[   
-    {
-        "title": "Bikewatching",
-        "year": 2026,
-        "image": "/portfolio/images/bikewatching.png",
-        "description": "An interactive Mapbox and D3 visualization of BlueBikes stations, bike lanes, and traffic flow in the Boston area.",
-        "url": "https://huiyuyie.github.io/bikewatching/"
-    },
-    {
-        "title": "SoCalGuessr: Street View City Classification",
-        "year": 2026,
-        "image": "/portfolio/images/socalguesser.png",
-        "description": "This project focuses on classifying cities from Google Street View images using deep learning, exploring how visual features and geographic similarities affect model performance."
-    },
-    {
-        "title": "Causal Reasoning Evaluation for LLMs",
-        "year": 2026,
-        "image": "/portfolio/images/causalprobe.png",
-        "description": "This project investigates whether large language models truly perform causal reasoning or rely on memorized knowledge, using controlled benchmarks and prompting strategies."
-    },
-    {
-        "title": "Insurance Fraud Prediction",
-        "year": 2025,
-        "image": "/portfolio/images/fraud.png",
-        "description": "This project analyzes patterns in insurance claims to identify fraudulent behavior, examining how different features contribute to predicting suspicious cases."
-    },
-    {
-        "title": "Clothing Fit Prediction",
-        "year": 2025,
-        "image": "/portfolio/images/clothes.png",
-        "description": "This project explores how customer data and product attributes can be used to predict clothing fit, highlighting the relationship between objective measurements and subjective feedback."
-    },
-    {
-        "title": "Recipe Preparation Time and Calorie Analysis",
-        "year": 2025,
-        "image": "/portfolio/images/recipe.png",
-        "description": "This project examines large-scale recipe data to understand the factors that influence calorie content, focusing on nutritional patterns and fairness across different types of recipes."
-    },
-    {
-        "title": "Language Modeling Project",
-        "year": 2025,
-        "image": "/portfolio/images/language.png",
-        "description": "This project explores how language models generate text, comparing different probabilistic approaches to understand how machines learn and produce natural language."
-    },
-    {
-        "title": "Multimedia Processing and Classification Suite",
-        "year": 2024,
-        "image": "/portfolio/images/multimedia.png",
-        "description": "This project focuses on processing and analyzing image and audio data, combining signal processing techniques with machine learning for classification tasks."
-    },
-    {
-        "title": "Vel consectetur alias a.",
-        "year": 2023,
-        "image": "/portfolio/images/3.png",
-        "description": "Quas quam omnis eum voluptatem eligendi quasi, maiores quis, eos explicabo eius est corrupti accusamus atque quisquam quos, voluptas optio nulla rem. Veniam dolore voluptatem tempore, facilis consequatur voluptate sint."
-    },
-    {
-        "title": "Provident molestias quae obcaecati.",
-        "year": 2023,
-        "image": "/portfolio/images/4.png",
-        "description": "Blanditiis, assumenda adipisci iure praesentium consequatur voluptates, fuga neque aliquid ipsa aspernatur deleniti, mollitia autem sequi non? Ducimus dolorum sed, eius debitis minima illum magni, nesciunt dicta molestias quidem incidunt?"
-    },
-    {
-        "title": "Beatae error sapiente est!",
-        "year": 2023,
-        "image": "/portfolio/images/5.png",
-        "description": "Eveniet laborum ipsum facere, fugit molestias qui magnam quam in quod corporis, dolorum voluptate accusamus! Eius praesentium minima hic ullam repellat commodi, illo at? Temporibus accusamus cupiditate dolorum consequatur quisquam."
-    },
-    {
-        "title": "Velit quae incidunt libero?",
-        "year": 2023,
-        "image": "/portfolio/images/6.png",
-        "description": "Facilis, pariatur? Sequi maiores rerum ipsum impedit nostrum, expedita consequatur, eveniet dolor dolorem facilis sit. Minima cupiditate, quis commodi, iure dolorem soluta qui, enim ex asperiores sint odio ad saepe?"
-    }
+[
+  {
+    "title": "Classifying bank transactions",
+    "category": "Credit risk  /  NLP",
+    "year": 2026,
+    "image": "memos.svg",
+    "description": "For our Prism Data capstone, I trained a fastText model to categorize bank memos. It reached 78% accuracy in preliminary testing.",
+    "detail": "The dataset contains over two billion transactions. I use regular expressions to clean memo text and retrieve labeled examples with Ollama to help resolve ambiguous cases. The capstone is ongoing."
+  },
+  {
+    "title": "California home prices",
+    "category": "Real estate  /  ML",
+    "year": 2026,
+    "image": "houses.svg",
+    "description": "I modeled price per square foot using 68,000 California sales. XGBoost achieved an R² of about 0.88 but tended to undervalue homes above $3 million.",
+    "url": "https://github.com/huiyuyie/California-House-Price-Prediction"
+  },
+  {
+    "title": "Mapping U.S. warming",
+    "category": "Data visualization  /  D3",
+    "year": 2026,
+    "image": "climate.svg",
+    "description": "Explore how U.S. temperatures could change from 2026 to 2035 under different emissions scenarios. Our map earned a DSC 106 Best Project Award (top 4 of 69).",
+    "url": "https://huiyuyie.github.io/interactive_visualization/"
+  },
+  {
+    "title": "When warming becomes daily heat risk",
+    "category": "Climate  /  D3",
+    "year": 2026,
+    "image": "climate.svg",
+    "description": "Estimate your state’s temperature in 2100, then compare your guess with climate projections and explore what a warmer average means for extreme heat.",
+    "url": "https://huiyuyie.github.io/warming-to-heat-risk/"
+  },
+  {
+    "title": "Bikewatching",
+    "year": 2026,
+    "image": "bikewatching.png",
+    "description": "An interactive Mapbox and D3 visualization of BlueBikes stations, bike lanes, and traffic flow in the Boston area.",
+    "url": "https://huiyuyie.github.io/bikewatching/",
+    "category": "Urban mobility"
+  },
+  {
+    "title": "SoCalGuessr: Street View City Classification",
+    "year": 2026,
+    "image": "socalguesser.png",
+    "description": "I fine-tuned ResNet-18 to identify Southern California cities from Street View images. It reached 92.27% validation accuracy and often confused visually similar cities.",
+    "category": "Computer vision"
+  },
+  {
+    "title": "Causal Reasoning Evaluation for LLMs",
+    "year": 2026,
+    "image": "causalprobe.png",
+    "description": "This project investigates whether large language models truly perform causal reasoning or rely on memorized knowledge, using controlled benchmarks and prompting strategies.",
+    "category": "Language models",
+    "url": "https://github.com/huiyuyie/CausalProbe-2024"
+  },
+  {
+    "title": "Insurance Fraud Prediction",
+    "year": 2025,
+    "image": "fraud.png",
+    "description": "This project analyzes patterns in insurance claims to identify fraudulent behavior, examining how different features contribute to predicting suspicious cases.",
+    "category": "Risk modeling",
+    "url": "https://github.com/huiyuyie/insurance-fraud-detection"
+  },
+  {
+    "title": "Clothing Fit Prediction",
+    "year": 2025,
+    "image": "clothes.png",
+    "description": "This project explores how customer data and product attributes can be used to predict clothing fit, highlighting the relationship between objective measurements and subjective feedback.",
+    "category": "Machine learning",
+    "url": "https://github.com/huiyuyie/Fit-level-prediction-for-clothes"
+  },
+  {
+    "title": "Recipe Preparation Time and Calorie Analysis",
+    "year": 2025,
+    "image": "recipe.png",
+    "description": "I trained a Ridge model on 230,000+ recipes and used permutation tests to check how prediction errors differed across preparation times.",
+    "category": "Statistical testing",
+    "url": "https://github.com/huiyuyie/recipe_calories"
+  },
+  {
+    "title": "Language Modeling Project",
+    "year": 2025,
+    "image": "language.png",
+    "description": "This project explores how language models generate text, comparing different probabilistic approaches to understand how machines learn and produce natural language.",
+    "category": "Natural language processing"
+  },
+  {
+    "title": "Multimedia Processing and Classification Suite",
+    "year": 2024,
+    "image": "multimedia.png",
+    "description": "This project focuses on processing and analyzing image and audio data, combining signal processing techniques with machine learning for classification tasks.",
+    "category": "Signal processing"
+  }
 ]

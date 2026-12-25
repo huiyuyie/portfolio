@@ -1,23 +1,17 @@
-import { fetchJSON, renderProjects, fetchGitHubData } from './global.js';
+import { showProjects } from './global.js';
+showProjects(3);
 
-const projects = await fetchJSON('./lib/projects.json');
-const latestProjects = projects.slice(0, 3);
-
-const projectsContainer = document.querySelector('.projects');
-
-renderProjects(latestProjects, projectsContainer, 'h2');
-
-const githubData = await fetchGitHubData('huiyuyie');
-
-const profileStats = document.querySelector('#profile-stats');
-
-if (profileStats) {
-  profileStats.innerHTML = `
-    <dl>
-      <dt>Public Repos:</dt><dd>${githubData.public_repos}</dd>
-      <dt>Public Gists:</dt><dd>${githubData.public_gists}</dd>
-      <dt>Followers:</dt><dd>${githubData.followers}</dd>
-      <dt>Following:</dt><dd>${githubData.following}</dd>
-    </dl>
-  `;
-}
+const stats = document.querySelector('#stats');
+stats.addEventListener('toggle', async () => {
+  if (!stats.open) return;
+  const output = stats.querySelector('p');
+  output.textContent = 'Loading…';
+  try {
+    const response = await fetch('https://api.github.com/users/huiyuyie');
+    if (!response.ok) throw Error();
+    const user = await response.json();
+    output.textContent = user.public_repos + ' public repositories · ' + user.public_gists + ' public gists · ' + user.followers + ' followers · ' + user.following + ' following';
+  } catch {
+    output.textContent = 'Stats unavailable. Visit GitHub using the link below.';
+  }
+}, { once: true });

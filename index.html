@@ -1,28 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Huiyu Yie: Personal site and portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huiyu Yie | Data Science &amp; Economics</title>
+  <meta name="description" content="Huiyu Yie’s work in credit risk, real estate machine learning and interactive data visualization at UC San Diego.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="index.js"></script>
 </head>
 <body>
-    <h1>Huiyu Yie</h1>
-    <p>Analytical and detail-oriented data science undergraduate with a strong foundation in mathematics, econometrics, and applied machine learning. Hands-on experience building predictive models and analyzing real-world financial and real estate data. Strong interest in risk analysis, data science, machine learning, and data-driven decision making in finance-oriented settings.</p>
-    <img src="images/profile-photo.jpg" alt="Portrait of Huiyu Yie." width="800">
-    
-    <h2>Latest Projects</h2>
-
-    <div class="projects">
-        <!-- Dynamically added content will appear here -->
+<main>
+  <section class="intro">
+    <div>
+      <div class="tag">UC San Diego &nbsp; / &nbsp; Class of 2027</div>
+      <h1>Huiyu Yie</h1>
+      <p>I study Data Science and Mathematics–Economics at UC San Diego. I use machine learning to explore financial risk, from interpreting bank transactions to estimating home values.</p>
+      <div class="actions"><a class="button" href="projects/">Explore projects &nbsp; →</a><a href="resume/">View résumé</a></div>
     </div>
-
-    <h2>My GitHub Stats</h2>
-
-    <div id="profile-stats">
-        <!-- GitHub data will appear here -->
-    </div>
-
-    <script type="module" src="index.js"></script>
+    <div class="portrait"><img src="images/profile-photo.jpg" alt="Huiyu Yie"></div>
+  </section>
+  <div class="row"><h2>Selected work</h2><a href="projects/">All projects →</a></div>
+  <div class="projects"></div>
+  <div class="row"><h2>Experience</h2><a href="resume/">Full résumé →</a></div>
+  <section class="jobs">
+    <article><h3>Butterflo</h3>Applied AI Engineer Intern<p>Mar – Jun 2026</p></article>
+    <article><h3>IDXExchange</h3>Data Scientist Intern<p>Jan – Apr 2026</p></article>
+    <article><h3>IDXExchange</h3>NLP Engineer Intern<p>Oct 2025 – Jan 2026</p></article>
+  </section>
+  <details id="stats"><summary>GitHub activity</summary><p></p></details>
+</main>
 </body>
 </html>
