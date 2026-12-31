@@ -324,3 +324,8 @@ h3 a.employer::after {
 }
 h3 a.employer:is(:hover,:focus-visible) { color:var(--accent) }
 @media print { h3 a.employer::after { content:none } }
+
+.research { margin-bottom:36px }
+.research h3 a, .cv h3 a.employer { white-space:normal; font-weight:inherit }
+.research .paper-link { color:var(--accent); font-weight:600 }
+.paper-links { display:flex; flex-wrap:wrap; gap:8px 24px }
