@@ -302,3 +302,10 @@ circle.selected {
   font-size: 1rem;
   line-height: 1.4;
 }
+
+.jobs a { color:var(--ink); font-weight:400 }
+.jobs a:hover { color:var(--accent) }
+.jobs p { margin:2px 0 14px; font-size:14px }
+.jobs h3 { margin-bottom:12px }
+.cv h3[id] { scroll-margin-top:24px }
+.cv h3:target, [data-incoming] { color:var(--accent) }

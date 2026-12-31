@@ -63,3 +63,8 @@ export async function showProjects(limit) {
   }
   render();
 }
+
+// The internship begins January 5 in San Diego (Pacific Standard Time).
+if (Date.now() >= Date.parse('2027-01-05T00:00:00-08:00')) {
+  document.querySelectorAll('[data-incoming]').forEach(label => label.remove());
+}
