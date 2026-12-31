@@ -1,7 +1,7 @@
 const root = new URL('./', import.meta.url);
 const nav = document.createElement('nav');
 nav.innerHTML = '<a class="brand" href="'+root+'">HY</a>';
-for (const [path, name] of [['','Home'],['projects/','Projects'],['resume/','Résumé'],['contact/','Contact']]) {
+for (const [path, name] of [['','Home'],['projects/','Projects'],['resume/','Resume'],['contact/','Contact']]) {
   const link = document.createElement('a');
   link.href = new URL(path, root);
   link.textContent = name;
