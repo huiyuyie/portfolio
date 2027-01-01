@@ -43,7 +43,7 @@ p { color:var(--muted); margin:10px 0 18px }
 .projects,.jobs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:44px 26px }
 .projects img { width:100%; aspect-ratio:1.9; object-fit:cover; display:block; border-radius:10px; margin-bottom:22px }
 .projects article { display:flex; flex-direction:column; align-items:start }
-.projects article>a,.projects details { margin-top:auto }
+.projects .resources { margin-top:auto }
 .projects .tag { font-size:11px }
 input,button,textarea,select { font:inherit; color:inherit; background:transparent; padding:9px 12px; border:1px solid var(--line); border-radius:5px }
 option { background:Canvas }
@@ -359,3 +359,46 @@ h1,h2 { letter-spacing:-.035em }
 .tag,small { font-family:Inter,system-ui,sans-serif; font-size:11px; letter-spacing:.11em }
 nav,footer,.button { font-family:Inter,system-ui,sans-serif }
 @media print { body { font-size:10pt } }
+
+/* Navigation and portfolio actions */
+.brand,.theme { display:grid; place-items:center }
+.theme { position:relative; width:40px; height:40px; border-radius:50%; color:var(--ink); background:var(--panel); flex:none }
+.theme select { position:absolute; inset:0; width:100%; height:100%; padding:0; opacity:0; cursor:pointer }
+.theme:focus-within,.theme:hover { outline:1px solid var(--accent); outline-offset:3px }
+.theme circle:hover { transform:none }
+.theme .moon,.theme.night .sun { display:none }
+.theme.night .moon { display:block }
+.projects article { scroll-margin:22px; overflow-wrap:anywhere }
+.projects details { width:100%; border-top:1px solid var(--line); padding:12px 0 4px }
+.projects summary,.resources,.methods { font-size:14px }
+.methods { font-weight:500 }
+.resources { display:flex; flex-wrap:wrap; gap:6px 20px; padding:14px 0 2px }
+.resources a:first-child { color:var(--ink) }
+.award { font-size:13px; color:var(--ink); background:var(--panel); padding:4px 9px; border-radius:4px; margin:10px 0 4px; font-weight:600 }
+.resume-head { display:flex; align-items:center; flex-wrap:wrap; gap:18px; justify-content:space-between; margin:44px 0 24px }
+.resume-head h1 { margin:0 }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:8%; margin-top:60px }
+.contact-grid h1 { margin-top:0 }
+.contact-grid p { max-width:46ch; font-size:17px }
+.contact-grid form { padding:24px; background:var(--panel); border-radius:12px }
+.contact-grid label:first-child { margin-top:0 }
+.contact-grid input,.contact-grid textarea { min-width:0; width:100%; background:var(--surface) }
+.contact-grid a { display:inline-flex; align-items:center; gap:8px; margin:8px 20px 8px 0 }
+@media(max-width:760px) {
+ .contact-grid { grid-template-columns:1fr; gap:24px; margin-top:36px }
+ nav { gap:clamp(7px,2.6vw,18px); flex-wrap:wrap }
+ .brand svg { width:39px }
+ .theme { width:32px; height:32px }
+}
+@media(max-width:380px) { nav { font-size:12px; gap:7px } .brand svg { width:32px } }
+@media print { .resume-head { display:none } }
+
+dialog { width:min(96vw,1400px); height:92dvh; padding:0; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px }
+dialog[open] { display:flex; flex-direction:column }
+dialog::backdrop { background:#07172bcc }
+dialog header { display:flex; align-items:center; gap:16px; padding:10px 16px; line-height:1.25 }
+dialog header a { margin-left:auto; white-space:nowrap }
+dialog button { cursor:pointer; font-size:22px; padding:3px 10px }
+dialog iframe { width:100%; flex:1; border:0; background:white }
+body:has(dialog[open]) { overflow:hidden }
+@media(max-width:650px) { dialog header { font-size:13px; gap:9px } }

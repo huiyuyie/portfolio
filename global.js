@@ -1,6 +1,6 @@
 const root = new URL('./', import.meta.url);
 const nav = document.createElement('nav');
-nav.innerHTML = '<a class="brand" href="'+root+'">HY</a>';
+nav.innerHTML = '<a class="brand" href="'+root+'" aria-label="Huiyu Yie home"><svg viewBox="0 0 64 48" width="58" height="44" aria-hidden="true"><path fill="currentColor" d="M3 5h17v1q-6 0-6 4v12h18V10q0-4-6-4V5h16v1q-5 0-5 4v25q0 4 5 4v1H26v-1q6 0 6-4V24H14v11q0 4 6 4v1H3v-1q6 0 6-4V10q0-4-6-4Z"/><path fill="var(--accent)" stroke="var(--surface)" stroke-width="1.1" d="M24 11h17v2q-6 0-4 4l8 12 8-13q2-3-4-3v-2h14v2q-5 0-8 5L46 32v8q0 3 7 3v2H34v-2q7 0 7-3v-8L30 17q-3-4-6-4Z"/></svg></a>';
 for (const [path, name] of [['','Home'],['projects/','Projects'],['resume/','Resume'],['contact/','Contact']]) {
   const link = document.createElement('a');
   link.href = new URL(path, root);
@@ -13,10 +13,23 @@ document.body.insertAdjacentHTML('beforeend', `<footer>
   <a href="mailto:huiyuyie@gmail.com">huiyuyie@gmail.com</a>
   <a href="https://github.com/huiyuyie">GitHub ↗</a>
   <a href="${root}meta/">Site stats</a>
-  <select aria-label="Theme"><option value="light dark">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
 </footer>`);
-const theme = document.querySelector('footer select');
+nav.insertAdjacentHTML('beforeend', `<label class="theme">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+  <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+  <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+  <select aria-label="Theme"><option value="light dark">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>`);
+const theme = nav.querySelector('select');
+const syncIcon = () => {
+  const dark = theme.value === 'dark' || (theme.value === 'light dark' && matchMedia('(prefers-color-scheme: dark)').matches);
+  theme.parentElement.classList.toggle('night', dark);
+  theme.title = 'Theme · ' + theme.selectedOptions[0].text;
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncIcon);
 try { theme.value = localStorage.colorScheme || 'light dark'; } catch {}
+if (!theme.value) theme.value = 'light dark';
+syncIcon();
+theme.addEventListener('change',syncIcon);
 document.documentElement.style.colorScheme = theme.value;
 theme.onchange = () => {
   document.documentElement.style.colorScheme = theme.value;
@@ -35,7 +48,7 @@ export async function showProjects(limit) {
   const year = document.querySelector('#year');
   let projects;
   try {
-    projects = await (await fetch(new URL('lib/projects.json?v=35bc83b', root))).json();
+    projects = await (await fetch(new URL('lib/projects.json?v=hy27', root))).json();
   } catch {
     grid.innerHTML = '<a href="https://github.com/huiyuyie">Browse projects on GitHub ↗</a>';
     return;
@@ -60,7 +73,7 @@ export async function showProjects(limit) {
   function render() {
     const query = search?.value.trim().toLowerCase() || '';
     const matches = projects.filter(p => (!year?.value || p.year === Number(year.value)) &&
-      [p.title,p.description,p.category,p.detail,p.year].join(' ').toLowerCase().includes(query));
+      [p.title,p.description,p.category,p.detail,p.tools,p.authors,p.award,p.year].join(' ').toLowerCase().includes(query));
     grid.replaceChildren();
     if (year) document.querySelector('output').textContent = matches.length + ' of ' + projects.length;
     if (!matches.length) grid.textContent = 'No matches. Try another year or search term.';
@@ -69,8 +82,47 @@ export async function showProjects(limit) {
       item.innerHTML = `<img loading="lazy" src="${root}images/${useDarkCovers() && p.darkImage ? p.darkImage : p.image}" alt="">
         <div class="tag">${p.category} · ${p.year}</div>
         <h3>${p.title}</h3><p>${p.description}</p>`;
-      if (p.url) item.insertAdjacentHTML('beforeend', `<a href="${p.url}">${p.url.startsWith('https://github.com/') ? 'View code' : 'Explore visualization'} ↗</a>`);
-      if (p.detail) item.insertAdjacentHTML('beforeend', `<details><summary>Project notes</summary><p>${p.detail}</p></details>`);
+      if (!year && p.award) item.querySelector('h3').insertAdjacentHTML('beforebegin','<span class="award">✧ Honors</span>');
+      if (year && p.award) item.querySelector('h3').insertAdjacentHTML('beforebegin', '<span class="award">✧ ' + p.award + ' · Top 4 of 69</span>');
+      if (year && p.detail) {
+        item.insertAdjacentHTML('beforeend', `<details><summary>Project details</summary>
+          <p>${p.detail}</p><p class="methods">${p.tools}</p>
+          ${p.authors ? '<p>Authors · ' + p.authors + '</p>' : ''}</details>`);
+      }
+      const links = document.createElement('div');
+      links.className = 'resources';
+      for (const [url,label] of [[p.url,p.action || 'View Code'],[p.code,'View Code'],[p.paper,'Read Paper']]) {
+        if (!url) continue;
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = label + ' ↗';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        links.append(link);
+      }
+      if (!year && !links.children.length) {
+        const link = document.createElement('a');
+        link.href = new URL('projects/#' + p.image.split('.')[0],root);
+        link.textContent = 'Project details →';
+        links.append(link);
+      }
+      if (year && p.action) {
+        const open = links.firstElementChild;
+        open.textContent = p.action + ' →';
+        open.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const dialog = document.createElement('dialog');
+          dialog.setAttribute('aria-label', p.title);
+          dialog.innerHTML = `<header><strong>${p.title}</strong><a href="${p.url}" target="_blank" rel="noopener">Full page ↗</a><button type="button" aria-label="Close preview">×</button></header><iframe title="${p.title}" src="${p.url}"></iframe>`;
+          document.body.append(dialog);
+          dialog.querySelector('button').onclick = () => dialog.close();
+          dialog.onclose = () => dialog.remove();
+          dialog.showModal();
+        });
+      }
+      item.id = p.image.split('.')[0];
+      if (links.children.length) item.append(links);
       if (p.darkImage) {
         const img = item.querySelector('img');
         img.dataset.light = new URL('images/' + p.image, root).href;
@@ -83,6 +135,13 @@ export async function showProjects(limit) {
     }
   }
   render();
+  if (year && location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.projects article')) {
+      target.querySelector('details')?.setAttribute('open','');
+      target.scrollIntoView();
+    }
+  }
 }
 
 // The internship begins January 5 in San Diego (Pacific Standard Time).
