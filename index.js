@@ -1,4 +1,4 @@
-import { showProjects } from './global.js';
+import { showProjects } from './global.js?v=35bc83b';
 showProjects(3);
 
 const stats = document.querySelector('#stats');

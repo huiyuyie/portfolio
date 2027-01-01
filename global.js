@@ -35,7 +35,7 @@ export async function showProjects(limit) {
   const year = document.querySelector('#year');
   let projects;
   try {
-    projects = await (await fetch(new URL('lib/projects.json', root))).json();
+    projects = await (await fetch(new URL('lib/projects.json?v=35bc83b', root))).json();
   } catch {
     grid.innerHTML = '<a href="https://github.com/huiyuyie">Browse projects on GitHub ↗</a>';
     return;
