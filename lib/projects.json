@@ -4,6 +4,7 @@
     "category": "Credit risk  /  NLP",
     "year": 2026,
     "image": "bank-transactions.webp",
+    "darkImage": "dark/bank-transactions.webp",
     "description": "For our Prism Data capstone, I trained a fastText model to categorize bank memos. It reached 78% accuracy in preliminary testing.",
     "detail": "The dataset contains over two billion transactions. I use regular expressions to clean memo text and retrieve labeled examples with Ollama to help resolve ambiguous cases. The capstone is ongoing."
   },
@@ -12,6 +13,7 @@
     "category": "Real estate  /  ML",
     "year": 2026,
     "image": "california-home-prices.webp",
+    "darkImage": "dark/california-home-prices.webp",
     "description": "I modeled price per square foot using 68,000 California sales. XGBoost achieved an R² of about 0.88 but tended to undervalue homes above $3 million.",
     "url": "https://github.com/huiyuyie/California-House-Price-Prediction"
   },
@@ -20,6 +22,7 @@
     "category": "Data visualization  /  D3",
     "year": 2026,
     "image": "us-warming.webp",
+    "darkImage": "dark/us-warming.webp",
     "description": "Explore how U.S. temperatures could change from 2026 to 2035 under different emissions scenarios. Our map earned a DSC 106 Best Project Award (top 4 of 69).",
     "url": "https://huiyuyie.github.io/interactive_visualization/"
   },
@@ -28,6 +31,7 @@
     "category": "Climate  /  D3",
     "year": 2026,
     "image": "daily-heat-risk.webp",
+    "darkImage": "dark/daily-heat-risk.webp",
     "description": "Estimate your state’s temperature in 2100, then compare your guess with climate projections and explore what a warmer average means for extreme heat.",
     "url": "https://huiyuyie.github.io/warming-to-heat-risk/"
   },
@@ -35,6 +39,7 @@
     "title": "Bikewatching",
     "year": 2026,
     "image": "bikewatching.webp",
+    "darkImage": "dark/bikewatching.webp",
     "description": "An interactive Mapbox and D3 visualization of BlueBikes stations, bike lanes, and traffic flow in the Boston area.",
     "url": "https://huiyuyie.github.io/bikewatching/",
     "category": "Urban mobility"
@@ -43,6 +48,7 @@
     "title": "SoCalGuessr: Street View City Classification",
     "year": 2026,
     "image": "socalguessr.webp",
+    "darkImage": "dark/socalguessr.webp",
     "description": "I fine-tuned ResNet-18 to identify Southern California cities from Street View images. It reached 92.27% validation accuracy and often confused visually similar cities.",
     "category": "Computer vision"
   },
@@ -50,6 +56,7 @@
     "title": "Causal Reasoning Evaluation for LLMs",
     "year": 2026,
     "image": "causal-reasoning.webp",
+    "darkImage": "dark/causal-reasoning.webp",
     "description": "This project investigates whether large language models truly perform causal reasoning or rely on memorized knowledge, using controlled benchmarks and prompting strategies.",
     "category": "Language models",
     "url": "https://github.com/huiyuyie/CausalProbe-2024"
@@ -58,6 +65,7 @@
     "title": "Insurance Fraud Prediction",
     "year": 2025,
     "image": "insurance-fraud.webp",
+    "darkImage": "dark/insurance-fraud.webp",
     "description": "This project analyzes patterns in insurance claims to identify fraudulent behavior, examining how different features contribute to predicting suspicious cases.",
     "category": "Risk modeling",
     "url": "https://github.com/huiyuyie/insurance-fraud-detection"
@@ -66,6 +74,7 @@
     "title": "Clothing Fit Prediction",
     "year": 2025,
     "image": "clothing-fit.webp",
+    "darkImage": "dark/clothing-fit.webp",
     "description": "This project explores how customer data and product attributes can be used to predict clothing fit, highlighting the relationship between objective measurements and subjective feedback.",
     "category": "Machine learning",
     "url": "https://github.com/huiyuyie/Fit-level-prediction-for-clothes"
@@ -74,6 +83,7 @@
     "title": "Recipe Preparation Time and Calorie Analysis",
     "year": 2025,
     "image": "recipe-analysis.webp",
+    "darkImage": "dark/recipe-analysis.webp",
     "description": "I trained a Ridge model on 230,000+ recipes and used permutation tests to check how prediction errors differed across preparation times.",
     "category": "Statistical testing",
     "url": "https://github.com/huiyuyie/recipe_calories"
@@ -82,6 +92,7 @@
     "title": "Language Modeling Project",
     "year": 2025,
     "image": "language-modeling.webp",
+    "darkImage": "dark/language-modeling.webp",
     "description": "This project explores how language models generate text, comparing different probabilistic approaches to understand how machines learn and produce natural language.",
     "category": "Natural language processing"
   },
@@ -89,6 +100,7 @@
     "title": "Multimedia Processing and Classification Suite",
     "year": 2024,
     "image": "multimedia-processing.webp",
+    "darkImage": "dark/multimedia-processing.webp",
     "description": "This project focuses on processing and analyzing image and audio data, combining signal processing techniques with machine learning for classification tasks.",
     "category": "Signal processing"
   }

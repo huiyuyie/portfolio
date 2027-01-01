@@ -44,6 +44,19 @@ export async function showProjects(limit) {
     for (const y of new Set(projects.map(p => p.year))) year.add(new Option(y,y));
     search.oninput = year.onchange = render;
   }
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  function useDarkCovers() {
+    return theme.value === 'dark' || (theme.value === 'light dark' && systemDark.matches);
+  }
+  function updateCovers() {
+    const dark = useDarkCovers();
+    for (const img of grid.querySelectorAll('img[data-dark]')) {
+      const next = dark ? img.dataset.dark : img.dataset.light;
+      if (img.src !== next) img.src = next;
+    }
+  }
+  theme.addEventListener('change', updateCovers);
+  systemDark.addEventListener('change', updateCovers);
   function render() {
     const query = search?.value.trim().toLowerCase() || '';
     const matches = projects.filter(p => (!year?.value || p.year === Number(year.value)) &&
@@ -53,11 +66,19 @@ export async function showProjects(limit) {
     if (!matches.length) grid.textContent = 'No matches. Try another year or search term.';
     for (const p of matches.slice(0,limit)) {
       const item = document.createElement('article');
-      item.innerHTML = `<img loading="lazy" src="${root}images/${p.image}" alt="">
+      item.innerHTML = `<img loading="lazy" src="${root}images/${useDarkCovers() && p.darkImage ? p.darkImage : p.image}" alt="">
         <div class="tag">${p.category} · ${p.year}</div>
         <h3>${p.title}</h3><p>${p.description}</p>`;
       if (p.url) item.insertAdjacentHTML('beforeend', `<a href="${p.url}">${p.url.startsWith('https://github.com/') ? 'View code' : 'Explore visualization'} ↗</a>`);
       if (p.detail) item.insertAdjacentHTML('beforeend', `<details><summary>Project notes</summary><p>${p.detail}</p></details>`);
+      if (p.darkImage) {
+        const img = item.querySelector('img');
+        img.dataset.light = new URL('images/' + p.image, root).href;
+        img.dataset.dark = new URL('images/' + p.darkImage, root).href;
+        img.onerror = () => {
+          if (img.src !== img.dataset.light) img.src = img.dataset.light;
+        };
+      }
       grid.append(item);
     }
   }
