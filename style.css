@@ -411,3 +411,6 @@ footer > a { margin-left:auto }
 @media(max-width:480px) { .socials { font-size:13px; gap:12px } footer > a { margin-left:0 } }
 
 .intro .socials { margin-top:16px }
+
+a.academic { color:inherit; font-weight:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.2em }
+a.academic:is(:hover,:focus-visible) { color:var(--accent); text-decoration-color:currentColor }
