@@ -341,7 +341,7 @@ nav .brand { color:var(--accent) }
 .actions > a:not(.button) { border:1px solid var(--accent); padding:11px 20px; border-radius:6px }
 .projects { background:var(--panel); padding:clamp(12px,2vw,24px); border-radius:10px }
 .projects article { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px; min-width:0 }
-.projects img { aspect-ratio:16/9; border-radius:5px; margin-bottom:16px }
+.projects img { aspect-ratio:auto 4/3; border-radius:5px; margin-bottom:16px }
 .projects h3 { font-family:Georgia,serif; font-weight:500 }
 .portrait:before { inset:-4%; border:1px solid var(--line); pointer-events:none }
 :focus-visible { outline:2px solid var(--accent); outline-offset:4px }
