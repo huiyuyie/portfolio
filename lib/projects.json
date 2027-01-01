@@ -30,7 +30,7 @@
     "url": "https://huiyuyie.github.io/interactive_visualization/",
     "tools": "D3.js · CMIP6",
     "detail": "Compare counties under different emissions scenarios. Switch the year while keeping the scenario fixed to see how projected warming varies across the country.",
-    "award": "DSC 106 · Best Project Award · Project 3",
+    "award": "DSC 106 · Best Project Award",
     "action": "Explore Map",
     "code": "https://github.com/huiyuyie/interactive_visualization"
   },

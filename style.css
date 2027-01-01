@@ -402,3 +402,10 @@ dialog button { cursor:pointer; font-size:22px; padding:3px 10px }
 dialog iframe { width:100%; flex:1; border:0; background:white }
 body:has(dialog[open]) { overflow:hidden }
 @media(max-width:650px) { dialog header { font-size:13px; gap:9px } }
+
+.socials { display:flex; align-items:center; flex-wrap:wrap; gap:4px clamp(15px,3vw,32px) }
+.socials a { margin:0; display:inline-flex; align-items:center; gap:.5em; min-height:44px; color:var(--ink); font-weight:600 }
+.socials svg { width:1.18em; height:1.18em }
+.socials a:hover { color:var(--accent) }
+footer > a { margin-left:auto }
+@media(max-width:480px) { .socials { font-size:13px; gap:12px } footer > a { margin-left:0 } }

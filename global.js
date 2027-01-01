@@ -10,10 +10,14 @@ for (const [path, name] of [['','Home'],['projects/','Projects'],['resume/','Res
 }
 document.body.prepend(nav);
 document.body.insertAdjacentHTML('beforeend', `<footer>
-  <a href="mailto:huiyuyie@gmail.com">huiyuyie@gmail.com</a>
-  <a href="https://github.com/huiyuyie">GitHub ↗</a>
+  <div class="socials"></div>
   <a href="${root}meta/">Site stats</a>
 </footer>`);
+const socialLinks = `
+<a href="mailto:huiyuyie@gmail.com" title="huiyuyie@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+<a href="https://github.com/huiyuyie"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92.43.38.81 1.11.81 2.24v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>GitHub</a>
+<a href="https://www.linkedin.com/in/huiyuyie/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4 9h3.3v11H4Zm1.65-5.4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8ZM9.6 9v11H13v-5.5c0-3.5 4-3.6 4 0V20h3.4v-6.4c0-6.2-5.8-5.6-7.5-3.2V9Z"/></svg>LinkedIn</a>`;
+document.querySelectorAll('.socials').forEach(group => group.innerHTML = socialLinks);
 nav.insertAdjacentHTML('beforeend', `<label class="theme">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
   <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -48,7 +52,7 @@ export async function showProjects(limit) {
   const year = document.querySelector('#year');
   let projects;
   try {
-    projects = await (await fetch(new URL('lib/projects.json?v=hy27', root))).json();
+    projects = await (await fetch(new URL('lib/projects.json?v=hy27b', root))).json();
   } catch {
     grid.innerHTML = '<a href="https://github.com/huiyuyie">Browse projects on GitHub ↗</a>';
     return;
