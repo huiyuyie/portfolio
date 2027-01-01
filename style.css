@@ -1,11 +1,14 @@
 :root {
   color-scheme: light dark;
-  --ink: light-dark(#142e47,#edf6ff);
-  --muted: light-dark(#445969,#bdd0df);
-  --line: light-dark(#cbd6dc,#3c5060);
-  --accent: light-dark(#075c9d,#92cdf8);
+  --ink: light-dark(#142D4E,#F0F3F7);
+  --muted: light-dark(#465B70,#C3CEDB);
+  --line: light-dark(#D3D9E0,#394C62);
+  --accent: light-dark(#526D85,#9DBAD4);
+  --surface: light-dark(#FAF9F6,#101C2C);
+  --panel: light-dark(#EAF2F8,#1B2C40);
+  --button-ink: light-dark(#FFFFFF,#101C2C);
   --color-accent: var(--accent);
-  background: light-dark(#fafbf9,#101e2a);
+  background: var(--surface);
   color: var(--ink);
 }
 * { box-sizing:border-box }
@@ -27,11 +30,11 @@ p { color:var(--muted); margin:10px 0 18px }
 .intro p { max-width:590px; font-size:clamp(17px,1.5vw,20px); text-wrap:pretty }
 .tag,small { font:600 12px/1.5 ui-monospace,monospace; color:var(--accent); text-transform:uppercase; letter-spacing:.09em }
 .actions { margin-top:30px }
-.button { display:inline-block; padding:12px 22px; border-radius:6px; background:#095993; color:white; font-weight:600; border:0; cursor:pointer }
-.button:hover { background:#103c60; color:white; text-decoration:none }
+.button { display:inline-block; padding:12px 22px; border-radius:6px; background:var(--accent); color:var(--button-ink); font-weight:600; border:0; cursor:pointer }
+.button:hover { background:var(--ink); color:var(--surface); text-decoration:none }
 .portrait { width:68%; margin:auto; position:relative }
 .portrait img { width:100%; display:block; border-radius:50% }
-.portrait:before,.portrait:after { content:''; position:absolute; inset:-6%; border-radius:50%; border:1px solid var(--line) }
+.portrait:before,.portrait:after { display:none }
 .portrait:after { inset:-12%; border:2px dotted var(--line); background:radial-gradient(circle at 15% 15%,var(--accent) 5px,transparent 6px),radial-gradient(circle at 90% 80%,#df9152 6px,transparent 7px) }
 .row { justify-content:space-between; border-top:1px solid var(--line); margin:56px 0 26px; padding-top:28px }
 .row h2 { margin:0 }
@@ -217,7 +220,7 @@ circle.selected {
 
 #commit-progress {
   width: 100%;
-  accent-color: #1a73e8;
+  accent-color: var(--accent);
 }
 
 #commit-max-time {
@@ -329,3 +332,18 @@ h3 a.employer:is(:hover,:focus-visible) { color:var(--accent) }
 .research h3 a, .cv h3 a.employer { white-space:normal; font-weight:inherit }
 .research .paper-link { color:var(--accent); font-weight:600 }
 .paper-links { display:flex; flex-wrap:wrap; gap:8px 24px }
+
+/* Glacial Elegance — shared light and dark themes */
+nav { border-bottom:3px double var(--line) }
+nav .brand { color:var(--accent) }
+.actions > a:not(.button) { border:1px solid var(--accent); padding:11px 20px; border-radius:6px }
+.projects { background:var(--panel); padding:clamp(12px,2vw,24px); border-radius:10px }
+.projects article { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px; min-width:0 }
+.projects img { aspect-ratio:16/9; border-radius:5px; margin-bottom:16px }
+.projects h3 { font-family:Georgia,serif; font-weight:500 }
+.portrait:before { inset:-4%; border:1px solid var(--line); pointer-events:none }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+.tooltip { background:var(--surface); border-color:var(--line) }
+.stats dt,.language-stats dt,dl.info dt { color:var(--muted) }
+@media(max-width:650px) { .actions { flex-wrap:wrap; gap:12px } .actions > a:not(.button) { padding:10px 15px } }
+@media print { :root { color-scheme:light !important } }
