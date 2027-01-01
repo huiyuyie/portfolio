@@ -10,7 +10,6 @@ for (const [path, name] of [['','Home'],['projects/','Projects'],['resume/','Res
 }
 document.body.prepend(nav);
 document.body.insertAdjacentHTML('beforeend', `<footer>
-  <div class="socials"></div>
   <a href="${root}meta/">Site stats</a>
 </footer>`);
 const socialLinks = `
@@ -52,7 +51,7 @@ export async function showProjects(limit) {
   const year = document.querySelector('#year');
   let projects;
   try {
-    projects = await (await fetch(new URL('lib/projects.json?v=hy27b', root))).json();
+    projects = await (await fetch(new URL('lib/projects.json?v=hy27c', root))).json();
   } catch {
     grid.innerHTML = '<a href="https://github.com/huiyuyie">Browse projects on GitHub ↗</a>';
     return;
