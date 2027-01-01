@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
   color-scheme: light dark;
   --ink: light-dark(#142D4E,#F0F3F7);
@@ -347,3 +349,13 @@ nav .brand { color:var(--accent) }
 .stats dt,.language-stats dt,dl.info dt { color:var(--muted) }
 @media(max-width:650px) { .actions { flex-wrap:wrap; gap:12px } .actions > a:not(.button) { padding:10px 15px } }
 @media print { :root { color-scheme:light !important } }
+
+/* Editorial typography */
+body { font-family:Inter,system-ui,sans-serif; font-size:15px; line-height:1.7 }
+h1,h2,.brand,.projects h3 { font-family:"Cormorant Garamond",Georgia,serif; font-weight:600 }
+h1,h2 { letter-spacing:-.035em }
+.intro h1 { font-weight:600 }
+.projects h3 { font-size:25px; line-height:1.15 }
+.tag,small { font-family:Inter,system-ui,sans-serif; font-size:11px; letter-spacing:.11em }
+nav,footer,.button { font-family:Inter,system-ui,sans-serif }
+@media print { body { font-size:10pt } }
